@@ -1,7 +1,7 @@
 services:
   kafka:
     image: apache/kafka:latest
-    container_name: stream-guard-kafka
+    container_name: dbz-conn-kafka
     user: root
     ports:
       - "9092:9092"
@@ -24,40 +24,39 @@ services:
     volumes:
       - kafka_data:/tmp/kraft-combined-logs
     networks:
-      - stream-guard-network
+      - dbz-conn-network
 
   kafka-ui:
     image: provectuslabs/kafka-ui:latest
-    container_name: stream-guard-kafka-ui
+    container_name: dbz-conn-kafka-ui
     ports:
       - "8080:8080"
     environment:
-      KAFKA_CLUSTERS_0_NAME: stream-guard-cluster
+      KAFKA_CLUSTERS_0_NAME: dbz-conn-cluster
       KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka:9092
       DYNAMIC_CONFIG_ENABLED: "true"
     depends_on:
       - kafka
     networks:
-      - stream-guard-network
-
+      - dbz-conn-network
   postgres:
     image: postgres:15-alpine
-    container_name: stream-guard-postgres
+    container_name: dbz-conn-postgres
     ports:
       - "5432:5432"
     environment:
       POSTGRES_DB: fraud_detection
-      POSTGRES_USER: streamguard
-      POSTGRES_PASSWORD: streamguard_2024
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres_2026
       PGDATA: /var/lib/postgresql/data/pgdata
     volumes:
       - postgres_data:/var/lib/postgresql/data
     networks:
-      - stream-guard-network
+      - dbz-conn-network
 
   pgadmin:
     image: dpage/pgadmin4:latest
-    container_name: stream-guard-pgadmin
+    container_name: dbz-conn-pgadmin
     ports:
       - "5050:80"
     environment:
@@ -66,10 +65,10 @@ services:
     depends_on:
       - postgres
     networks:
-      - stream-guard-network
+      - dbz-conn-network
 
 networks:
-  stream-guard-network:
+  dbz-conn-network:
     driver: bridge
 
 volumes:
