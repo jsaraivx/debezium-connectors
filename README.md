@@ -12,7 +12,7 @@ Run the `start.bat` file.
 | :--- | :--- | :--- |
 | **Kafka UI** | [http://localhost:8080](http://localhost:8080) | - |
 | **pgAdmin** | [http://localhost:5050](http://localhost:5050) | `admin@admin.com` / `admin` |
-| **Postgres** | `localhost:5432` | `streamguard` / `streamguard_2024` |
+| **Postgres** | `localhost:5432` | `postgres` / `postgres_2026` |
 | **Kafka Broker** | `localhost:29092` | (External) |
 
 ## 📁 Persistence
